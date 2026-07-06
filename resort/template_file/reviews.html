@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reviews</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+
+    margin: 0;
+    padding: 0;
+
+    /* ⭐ ATTRACTIVE LUXURY HOTEL BACKGROUND */
+    background-image:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=80');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* HEADING */
+h3 {
+    text-align: center;
+    color: white;
+    margin-top: 40px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* FORM CARD */
+form {
+    width: 380px;
+    margin: 30px auto;
+    padding: 25px;
+
+    background: rgba(255,255,255,0.95);
+    border-radius: 16px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* LABEL */
+label {
+    font-weight: bold;
+    color: #444;
+}
+
+/* INPUT FIELDS */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+
+    margin-top: 5px;
+    margin-bottom: 15px;
+
+    border: 1px solid #ccc;
+    border-radius: 8px;
+
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #ff9500;
+    outline: none;
+
+    box-shadow: 0 0 6px rgba(255,149,0,0.4);
+}
+
+/* ORANGE BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+
+    background: linear-gradient(45deg,#ff7b00,#ff9500);
+    border: none;
+
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+
+    border-radius: 10px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    box-shadow: 0 6px 15px rgba(255,140,0,0.3);
+}
+
+button:hover {
+    background: linear-gradient(45deg,#ff9500,#ffb347);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255,140,0,0.4);
+}
+
+    /* GO BACK BUTTON */
+
+.navbar-brand {
+    background: orange;
+    padding: 8px 16px;
+    border-radius: 25px;
+
+    text-decoration: none;
+    color: white;
+
+    margin: 20px;
+    display: inline-block;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    box-shadow: 0 5px 15px rgba(255,140,0,0.4);
+    transition: 0.3s;
+}
+
+.navbar-brand:hover {
+    background: #ff9500;
+    color: white;
+    text-decoration: none;
+
+    transform: scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>
+    <a class="navbar-brand" href="plan1">
+        Go Back
+    </a>
+</h1>
+
+<h3>Leave Your Review</h3>
+
+<form action="review" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <label>Customer Name:</label>
+    <input type="text" name="t1" placeholder="Enter your Name">
+
+    <label>Rating:</label>
+    <select name="r1">
+        <option value="1">1 ⭐</option>
+        <option value="2">2 ⭐⭐</option>
+        <option value="3">3 ⭐⭐⭐</option>
+        <option value="4">4 ⭐⭐⭐⭐</option>
+        <option value="5">5 ⭐⭐⭐⭐⭐</option>
+    </select>
+
+    <label>Comment:</label>
+    <textarea name="c1" rows="4"></textarea>
+
+    <label>Image:</label>
+    <input type="file" name="img">
+
+    <button type="submit">Submit Review</button>
+</form>
+
+</body>
+</html>

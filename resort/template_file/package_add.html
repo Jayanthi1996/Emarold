@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Add</title>
+
+    <!-- Bootstrap -->
+    <link href="{% static 'index/css/bootstrap.css' %}" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:25px;
+
+            background:
+            linear-gradient(rgba(8,15,40,0.82), rgba(8,15,40,0.82)),
+            url('{% static "index/images/img_5.jpg" %}');
+
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+        }
+
+        /* ================= MAIN BOX ================= */
+
+        .login-box{
+
+            width:100%;
+            max-width:600px;
+
+            background:rgba(255,255,255,0.10);
+
+            backdrop-filter:blur(15px);
+
+            border-radius:30px;
+
+            padding:35px;
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            box-shadow:0 8px 35px rgba(0,0,0,0.35);
+
+            animation:fadeIn 1s ease;
+
+            color:white;
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(20px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .login-box h2{
+
+            text-align:center;
+
+            font-size:35px;
+            font-weight:700;
+
+            margin-bottom:8px;
+        }
+
+        .sub-text{
+
+            text-align:center;
+
+            color:#dcdcdc;
+
+            margin-bottom:30px;
+
+            font-size:14px;
+        }
+
+        /* ================= INPUT GROUP ================= */
+
+        .input-group{
+
+            margin-bottom:18px;
+        }
+
+        .input-group label{
+
+            display:block;
+
+            margin-bottom:10px;
+
+            font-weight:600;
+
+            color:#fff;
+
+            font-size:15px;
+        }
+
+        /* ================= OPTIONS ================= */
+
+        .options{
+
+            display:flex;
+
+            gap:12px;
+
+            flex-wrap:wrap;
+        }
+
+        .options label{
+
+            background:rgba(255,255,255,0.12);
+
+            padding:10px 14px;
+
+            border-radius:12px;
+
+            cursor:pointer;
+
+            transition:0.3s ease;
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            font-size:14px;
+
+            display:flex;
+            align-items:center;
+        }
+
+        .options label:hover{
+
+            background:linear-gradient(45deg,#ff9800,#ff5722);
+
+            transform:translateY(-2px);
+
+            box-shadow:0 5px 15px rgba(255,140,0,0.35);
+        }
+
+        .options input{
+
+            margin-right:6px;
+        }
+
+        /* ================= INPUTS ================= */
+
+        input[type="number"],
+        textarea,
+        input[type="file"]{
+
+            width:100%;
+
+            padding:12px 14px;
+
+            border:none;
+
+            outline:none;
+
+            border-radius:14px;
+
+            background:rgba(255,255,255,0.92);
+
+            color:#333;
+
+            font-size:14px;
+        }
+
+        textarea{
+
+            resize:none;
+
+            height:90px;
+        }
+
+        input[type="file"]{
+
+            padding:10px;
+
+            background:white;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .btn{
+
+            width:100%;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:16px;
+
+            background:linear-gradient(45deg,#ff9800,#ff5722);
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:600;
+
+            cursor:pointer;
+
+            transition:0.3s ease;
+
+            box-shadow:0 5px 15px rgba(255,140,0,0.35);
+        }
+
+        .btn:hover{
+
+            transform:translateY(-2px);
+
+            box-shadow:0 8px 20px rgba(255,140,0,0.45);
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width:768px){
+
+            .login-box{
+
+                padding:25px;
+            }
+
+            .login-box h2{
+
+                font-size:28px;
+            }
+
+            .options{
+
+                gap:8px;
+            }
+
+            .options label{
+
+                font-size:13px;
+
+                padding:8px 12px;
+            }
+        }
+
+        /* ================= NAVBAR ================= */
+
+.navbar{
+
+    width:100%;
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    padding:18px 40px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.navbar-brand{
+
+    color:white !important;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    text-decoration:none;
+}
+
+.home-btn{
+
+    padding:10px 22px;
+
+    border-radius:30px;
+
+    background:linear-gradient(45deg,#ff9800,#ff5722);
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.home-btn:hover{
+
+    color:white;
+
+    text-decoration:none;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 5px 15px rgba(255,140,0,0.4);
+}
+
+    </style>
+
+</head>
+
+<body style="background-image:url('{% static 'images/img_5.jpg' %}');
+background-size:cover;">
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="ml-auto">
+        <a href="/" class="home-btn">
+            Home
+        </a>
+    </div>
+
+</nav>
+
+<form action="packadd" method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+
+    <div class="login-box">
+
+        <h2>Package Add</h2>
+
+        <p class="sub-text">
+            Add new resort packages with attractive details.
+        </p>
+
+        <!-- Package Name -->
+
+        <div class="input-group">
+
+            <label>Package Name</label>
+
+            <div class="options">
+
+                <label>
+                    <input type="checkbox" value="single" name="p1">
+                    Single
+                </label>
+
+                <label>
+                    <input type="checkbox" value="family" name="p1">
+                    Family
+                </label>
+
+                <label>
+                    <input type="checkbox" value="couple" name="p1">
+                    Couple
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Price -->
+
+        <div class="input-group">
+
+            <label>Price</label>
+
+            <div class="options">
+
+                <label>
+                    <input type="checkbox" value="1000" name="s1">
+                    ₹1000
+                </label>
+
+                <label>
+                    <input type="checkbox" value="1200" name="s1">
+                    ₹1200
+                </label>
+
+                <label>
+                    <input type="checkbox" value="1800" name="s1">
+                    ₹1800
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Persons -->
+
+        <div class="input-group">
+
+            <label>Persons</label>
+
+            <input type="number" name="n1" required>
+
+        </div>
+
+        <!-- Duration -->
+
+        <div class="input-group">
+
+            <label>Duration</label>
+
+            <div class="options">
+
+                <label>
+                    <input type="checkbox" value="1 day" name="d1">
+                    1 Day
+                </label>
+
+                <label>
+                    <input type="checkbox" value="2 days" name="d1">
+                    2 Days
+                </label>
+
+                <label>
+                    <input type="checkbox" value="3 days" name="d1">
+                    3 Days
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Includes -->
+
+        <div class="input-group">
+
+            <label>Includes</label>
+
+            <div class="options">
+
+                <label>
+                    <input type="checkbox" value="Food" name="i1">
+                    Food
+                </label>
+
+                <label>
+                    <input type="checkbox" value="campfire" name="i1">
+                    Campfire
+                </label>
+
+                <label>
+                    <input type="checkbox" value="safari" name="i1">
+                    Safari
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="input-group">
+
+            <label>Description</label>
+
+            <textarea name="d2"></textarea>
+
+        </div>
+
+        <!-- Image -->
+
+        <div class="input-group">
+
+            <label>Image</label>
+
+            <input type="file" name="img">
+
+        </div>
+
+        <!-- Button -->
+
+        <button type="submit" class="btn">
+
+            Add Package
+
+        </button>
+
+    </div>
+
+</form>
+
+</body>
+</html>

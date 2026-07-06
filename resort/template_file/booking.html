@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+
+<body>
+
+
+
+<style>
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+
+    background-image:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=80');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Glass container */
+.right-agileinfo {
+    width: 900px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    border-radius: 25px;
+    padding: 50px;
+
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+
+    color: #fff;
+    transition: 0.4s ease;
+}
+
+/* Hover glow */
+.right-agileinfo:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(255,255,255,0.3);
+}
+
+/* 2 column layout */
+.same {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+/* Each field */
+.gaps {
+    width: 48%;
+    margin-bottom: 18px;
+}
+
+/* Labels */
+.gaps p {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 13px;
+
+    border-radius: 12px;
+    border: none;
+
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+/* Placeholder */
+input::placeholder {
+    color: #ddd;
+}
+
+/* Focus glow */
+input:focus {
+    background: rgba(255,255,255,0.25);
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+    transform: scale(1.02);
+}
+
+/* Button full width */
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 20px;
+
+    border: none;
+    border-radius: 15px;
+
+    background: linear-gradient(45deg, #ff7e00, #ffb347);
+    color: white;
+
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+/* Button hover */
+button:hover {
+    background: linear-gradient(45deg, #ff9500, #ffc371);
+    transform: scale(1.04);
+    box-shadow: 0 0 20px rgba(255,165,0,0.6);
+}
+
+        /* ================= NAVBAR ================= */
+
+.navbar{
+
+    width:100%;
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    padding:18px 40px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.navbar-brand{
+
+    color:white !important;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    text-decoration:none;
+}
+
+.home-btn{
+
+    padding:10px 22px;
+
+    border-radius:30px;
+
+    background:linear-gradient(45deg,#ff9800,#ff5722);
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.home-btn:hover{
+
+    color:white;
+
+    text-decoration:none;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 5px 15px rgba(255,140,0,0.4);
+}
+
+</style>
+
+<nav class="navbar navbar-expand-lg">
+
+
+    <div class="ml-auto">
+        <a href="/" class="home-btn">
+            Home
+        </a>
+    </div>
+
+</nav>
+
+<form action="" method="post">
+
+    {% csrf_token %}
+
+<div class="right-agileinfo same">
+
+    <div class="gaps">
+        <p>Customer Name</p>
+        <input type="text" name="n1" placeholder="Enter your name" required="" />
+    </div>
+
+    <div class="gaps">
+        <p>Booking date</p>
+        <input type="date" name="d1" placeholder="check in date"
+               id="myDate" min="" max="2030-12-31" required="" />
+    </div>
+
+    <div class="gaps">
+        <p>phone</p>
+        <input type="number" name="p1"
+               placeholder="Enter your number" required="" />
+    </div>
+
+    <div class="gaps">
+        <p>Email</p>
+        <input type="email"
+               name="e1"
+               pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"
+               placeholder=""
+               required="" />
+    </div>
+
+    <div class="gaps">
+        <p>package name</p>
+        <input type="text"
+               name="k1"
+               placeholder="Enter package name"
+               required=""
+               value="{{pack.package_name}}"
+               readonly/>
+    </div>
+
+    <div class="gaps">
+        <p>persons</p>
+        <input type="number"
+               name="s1"
+               placeholder="number of persons include child"
+               required="">
+    </div>
+
+    <div class="gaps">
+        <p>check in</p>
+        <input type="date"
+               name="c1"
+               placeholder="check in date"
+               id="myDate1"
+               min=""
+               max="2030-12-31"
+               required="" />
+    </div>
+
+    <div class="gaps">
+        <p>check out</p>
+        <input type="date"
+               name="o1"
+               placeholder="check in date"
+               id="myDate2"
+               min=""
+               max="2030-12-31"
+               required="" />
+    </div>
+
+    <button type="submit">Submit</button>
+
+</div>
+
+</form>
+
+<script>
+
+function getCurrentDate() {
+
+    const today = new Date();
+    const year = today.getFullYear();
+
+    let month = today.getMonth() + 1;
+    let day = today.getDate();
+
+    month = month < 10 ? '0' + month : month;
+    day = day < 10 ? '0' + day : day;
+
+    return `${year}-${month}-${day}`;
+}
+
+document.getElementById('myDate').min = getCurrentDate();
+document.getElementById('myDate1').min = getCurrentDate();
+document.getElementById('myDate2').min = getCurrentDate();
+
+</script>
+
+</body>
+</html>

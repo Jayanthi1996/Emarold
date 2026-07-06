@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Package View</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(to right, rgba(116,235,213,0.6), rgba(172,182,229,0.6));
+    }
+
+    /* Glass effect container */
+    .container-box {
+        width: 80%;
+        margin: 40px auto;
+        padding: 30px;
+
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: bold;
+        color: #fff;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+
+    /* Button style */
+    a {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 8px 18px;
+
+        background: rgba(255, 165, 0, 0.8);
+        color: #fff;
+        border-radius: 20px;
+        text-decoration: none;
+
+        transition: 0.3s;
+    }
+
+    a:hover {
+        background: rgba(255, 140, 0, 1);
+        transform: scale(1.05);
+    }
+
+    /* Table glass */
+    table {
+        width: 100%;
+        border-radius: 12px;
+        overflow: hidden;
+
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(8px);
+    }
+
+    th {
+        background: rgba(255, 165, 0, 0.9);
+        color: white;
+        text-align: center;
+    }
+
+    td {
+        text-align: center;
+        color: #fff;
+        font-weight: 500;
+    }
+
+    tr {
+        vertical-align: middle;
+    }
+
+    tbody tr:hover {
+        background: rgba(255,255,255,0.2);
+        transition: 0.3s;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar{
+
+        width:100%;
+
+        position:absolute;
+
+        top:0;
+        left:0;
+
+        padding:18px 40px;
+
+        background:rgba(255,255,255,0.08);
+
+        backdrop-filter:blur(12px);
+
+        border-bottom:1px solid rgba(255,255,255,0.1);
+
+        display:flex;
+
+        justify-content:flex-start;
+
+        align-items:center;
+    }
+
+    .navbar-brand{
+
+        color:white !important;
+
+        font-size:22px;
+
+        font-weight:700;
+
+        text-decoration:none;
+    }
+
+    .home-btn{
+
+        padding:10px 22px;
+
+        border-radius:30px;
+
+        background:linear-gradient(45deg,#ff9800,#ff5722);
+
+        color:white;
+
+        text-decoration:none;
+
+        font-weight:600;
+
+        transition:0.3s;
+    }
+
+    .home-btn:hover{
+
+        color:white;
+
+        text-decoration:none;
+
+        transform:translateY(-2px);
+
+        box-shadow:0 5px 15px rgba(255,140,0,0.4);
+    }
+
+</style>
+</head>
+
+<body style="background-image:url('{% static 'images/img_5.jpg' %}');
+background-size:cover;">
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div>
+        <a href="/" class="home-btn">
+            Home
+        </a>
+    </div>
+
+</nav>
+
+<div class="container-box">
+
+    <a href="packdisplay"></a>
+
+    <h2>View Package</h2>
+
+    <table class="table table-striped">
+        <tr>
+            <th>Id</th>
+            <th>package_name</th>
+            <th>price</th>
+            <th>persons</th>
+            <th>duration</th>
+            <th>include</th>
+            <th>photo</th>
+            <th>Description</th>
+            <th>Action</th>
+
+            <th></th>
+        </tr>
+
+        {% for i in data %}
+        <tr>
+            <td>{{i.id}}</td>
+            <td>{{i.package_name}}</td>
+            <td>{{i.price}}</td>
+            <td>{{i.persons}}</td>
+            <td>{{i.duration}}</td>
+            <td>{{i.include|cut:"["|cut:"]"|cut:"'"|cut:" " }}</td>
+            <td><img src="{{ i.photo.url }}" height="100" width="150"></td>
+            <td>{{i.description}}</td>
+            <td><a href="packdelete/{{i.id}}" onclick="return confirm ('Are you sure delete?')">Delete</a></td>
+            <td><a href="update/{{i.id}}">Update</a></td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+</script>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Final Payment</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    padding: 40px 15px;
+
+    /* 🌄 Mountain background */
+    background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url('https://images.unsplash.com/photo-1501785888041-af3ef285b470');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Glass Container */
+.payment-box{
+    width:100%;
+    max-width:600px;
+
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(14px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    border-radius:25px;
+
+    padding:35px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,0.45);
+
+    animation: fadeIn 1s ease;
+}
+
+/* Heading */
+h2{
+    text-align:center;
+    color:#fff;
+    margin-bottom:30px;
+    font-weight:700;
+    letter-spacing:1px;
+    font-size:32px;
+}
+
+h2 i{
+    color:#ffd86b;
+    margin-right:10px;
+}
+
+/* Cards */
+.card{
+    background: rgba(255,255,255,0.14);
+    border:none;
+    border-radius:18px;
+    padding:18px 20px;
+    margin-bottom:18px;
+
+    color:#fff;
+
+    transition:0.3s ease;
+    box-shadow:0 8px 18px rgba(0,0,0,0.18);
+}
+
+.card:hover{
+    transform: translateY(-4px) scale(1.01);
+    background: rgba(255,255,255,0.20);
+}
+
+/* Label */
+.card b{
+    color:#ffd86b;
+    font-size:15px;
+    letter-spacing:0.5px;
+}
+
+/* Amount highlight */
+.amount-card{
+    background: linear-gradient(45deg,#00c9ff,#92fe9d);
+    color:#000;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.amount-card b{
+    color:#000;
+}
+
+/* Razorpay button style */
+.razorpay-payment-button{
+    width:100%;
+    margin-top:20px;
+    border:none !important;
+    outline:none !important;
+
+    padding:15px !important;
+
+    border-radius:50px !important;
+
+    background: linear-gradient(45deg,#ffcc70,#ff8177) !important;
+
+    color:#000 !important;
+    font-size:18px !important;
+    font-weight:700 !important;
+
+    transition:0.3s ease !important;
+}
+
+.razorpay-payment-button:hover{
+    transform: scale(1.03);
+    box-shadow:0 12px 25px rgba(0,0,0,0.35);
+}
+
+/* Animation */
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Mobile Responsive */
+@media(max-width:576px){
+
+    .payment-box{
+        padding:25px 18px;
+    }
+
+    h2{
+        font-size:26px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+}
+
+</style>
+
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+      <h2>Booking Summary</h2>
+
+    <div class="card">
+        <b>Package:</b> {{ book.package }}
+    </div>
+
+    <div class="card">
+        <b>Name:</b> {{ book.customer_name }}
+    </div>
+
+    <div class="card">
+        <b>Email:</b> {{ book.email }}
+    </div>
+
+    <div class="card">
+        <b>Phone:</b> {{ book.phone }}
+    </div>
+
+    <div class="card">
+        <b>Total Days:</b> {{ book.days }}
+    </div>
+
+    <div class="card">
+        <b>Total Amount:</b> ₹{{ book.amount }}
+    </div>
+
+        <form action="{%url 'final_pay_success' %}" method="POST">
+
+            {% csrf_token %}
+
+            <script
+                src="https://checkout.razorpay.com/v1/checkout.js"
+                data-key="rzp_test_SROSnyInFv81S4"
+                data-amount="{{ book.amount }}00"
+                data-currency="INR"
+                data-order_id="{{ order.id }}"
+                data-buttontext="Pay Final Amount"
+                data-name="Code Art"
+                data-description="Final Project Payment"
+                data-theme.color="#0d6efd">
+            </script>
+
+            <input type="hidden" name="booking_id" value="{{book.id}}">
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cart</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+
+<body style="background-image:url('{% static 'images/p.jpg' %}');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;">
+
+<style>
+
+/* GLOBAL */
+body{
+    margin:0;
+    padding:0;
+    font-family:'Poppins',sans-serif;
+}
+
+/* DARK OVERLAY EFFECT */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.45);
+    z-index:-1;
+}
+
+/* NAVBAR GLASS */
+.navbar{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+    padding:15px 40px;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+/* HOME BUTTON ORANGE GLASS */
+.home-btn{
+    text-decoration:none;
+    color:white;
+    background: rgba(255, 140, 0, 0.75);
+    padding:10px 25px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+
+    backdrop-filter: blur(12px);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.home-btn:hover{
+    background: rgba(255, 120, 0, 0.95);
+    transform: translateY(-3px);
+    box-shadow:0 8px 20px rgba(255,140,0,0.4);
+}
+
+/* MAIN GLASS CONTAINER */
+.container-box{
+    width:90%;
+    max-width:1100px;
+    margin:50px auto;
+
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(18px);
+
+    padding:30px;
+    border-radius:25px;
+
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 8px 30px rgba(0,0,0,0.4);
+}
+
+/* TITLE */
+.container-box h2{
+    text-align:center;
+    color:#ff9800;
+    font-size:38px;
+    font-weight:bold;
+    margin-bottom:25px;
+    text-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+/* TABLE GLASS */
+.table{
+    background: rgba(255,255,255,0.10);
+    backdrop-filter: blur(12px);
+    border-radius:15px;
+    overflow:hidden;
+    color:white;
+}
+
+/* HEADER */
+.table th{
+    background: rgba(255, 140, 0, 0.85);
+    color:white;
+    text-align:center;
+    border:none;
+}
+
+/* CELLS */
+.table td{
+    text-align:center;
+    vertical-align:middle;
+    color:white;
+    border-color:rgba(255,255,255,0.1);
+}
+
+/* IMAGE */
+.table img{
+    border-radius:12px;
+    border:2px solid rgba(255,255,255,0.3);
+}
+
+/* REMOVE BUTTON */
+.table a{
+    background:#dc3545;
+    color:white;
+    padding:8px 15px;
+    border-radius:20px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.table a:hover{
+    background:#c82333;
+    color:white;
+    transform:scale(1.05);
+    box-shadow:0 8px 20px rgba(220,53,69,0.4);
+}
+
+/* PLUS MINUS BUTTONS */
+.qty-btn{
+    padding:5px 10px;
+    border-radius:8px;
+    text-decoration:none;
+    font-weight:bold;
+    color:white;
+}
+
+.minus{
+    background:#ffc107;
+    color:black;
+}
+
+.plus{
+    background:#28a745;
+    color:white;
+}
+
+/* TOTAL SECTION */
+.text-right{
+    color:white;
+}
+
+h5, h4{
+    color:white;
+}
+
+h4{
+    color:#ffd54f;
+    font-weight:bold;
+}
+
+/* PLACE ORDER BUTTON GLASS ORANGE */
+.btn-success{
+    background: rgba(255, 140, 0, 0.75) !important;
+    color:white !important;
+    border:none !important;
+    border-radius:30px !important;
+    font-weight:bold;
+    padding:10px 25px;
+    transition:0.3s;
+
+    backdrop-filter: blur(12px);
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.btn-success:hover{
+    background: rgba(255, 120, 0, 0.95) !important;
+    transform: translateY(-3px);
+    box-shadow:0 8px 20px rgba(255,140,0,0.4);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .container-box{
+        width:95%;
+        padding:15px;
+    }
+
+    .table{
+        font-size:14px;
+    }
+
+    .table img{
+        width:80px;
+        height:60px;
+    }
+
+    .container-box h2{
+        font-size:28px;
+    }
+}
+
+</style>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+    <a href="/" class="home-btn">Home</a>
+</nav>
+
+<div class="container-box">
+
+    <h2>Cart Display</h2>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th>Id</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Photo</th>
+            <th>Action</th>
+        </tr>
+
+        {% for i in data %}
+        <tr>
+            <td>{{i.id}}</td>
+            <td>{{i.product.name}}</td>
+
+            <td>
+                <a href="decrement/{{i.id}}" class="qty-btn minus">-</a>
+
+                <span style="margin:0 10px;font-weight:bold;">
+                    {{i.quantity}}
+                </span>
+
+                <a href="increment/{{i.id}}" class="qty-btn plus">+</a>
+            </td>
+
+            <td>{{i.total_price}}</td>
+
+            <td>
+                <img src="{{ i.product.photo.url }}" height="100" width="150">
+            </td>
+
+            <td>
+                <a href="cartdelete/{{i.id}}" onclick="return confirm('Are you sure delete?')">
+                    Remove
+                </a>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <div class="text-right mt-4">
+
+        <h5>Total Quantity : {{ total_quantity }}</h5>
+        <h4>Total Price : ₹{{ grand_total }}</h4>
+
+        <br>
+
+        <a href="shipping" class="btn btn-success">
+            Place Order
+        </a>
+
+    </div>
+
+</div>
+
+{% if messages %}
+    {% for message in messages %}
+        <script>
+            alert("{{ message }}");
+        </script>
+    {% endfor %}
+{% endif %}
+
+</body>
+</html>

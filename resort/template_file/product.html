@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package Add</title>
+
+    <!-- Bootstrap -->
+    <link href="{% static 'index/css/bootstrap.css' %}" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background-image:url('{% static 'images/img_5.jpg' %}');
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            position:relative;
+        }
+
+        body::before{
+            content:'';
+            position:absolute;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.55);
+        }
+
+        .navbar{
+            position:absolute;
+            top:20px;
+            left:40px;
+            z-index:2;
+        }
+
+        .home-btn{
+            text-decoration:none;
+            background:linear-gradient(45deg,#ff7b00,#ff9800);
+            color:white;
+            padding:10px 25px;
+            border-radius:30px;
+            font-weight:600;
+            transition:0.3s;
+            box-shadow:0 4px 10px rgba(255,140,0,0.4);
+        }
+
+        .home-btn:hover{
+            background:linear-gradient(45deg,#ff6600,#ff8800);
+            color:white;
+            text-decoration:none;
+            transform:translateY(-2px);
+            box-shadow:0 6px 15px rgba(255,140,0,0.5);
+        }
+
+        .login-box{
+            width:420px;
+            padding:40px;
+            background:rgba(255,255,255,0.12);
+            border-radius:20px;
+            backdrop-filter:blur(10px);
+            box-shadow:0 8px 32px rgba(0,0,0,0.4);
+            position:relative;
+            z-index:2;
+            color:white;
+        }
+
+        .login-box h2{
+            text-align:center;
+            font-size:32px;
+            margin-bottom:10px;
+            font-weight:700;
+        }
+
+        .sub-text{
+            text-align:center;
+            font-size:14px;
+            margin-bottom:30px;
+            color:#ddd;
+        }
+
+        .input-group{
+            margin-bottom:20px;
+        }
+
+        .input-group label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:500;
+        }
+
+        .input-group input,
+        .input-group textarea{
+            width:100%;
+            padding:12px 15px;
+            border:none;
+            border-radius:12px;
+            outline:none;
+            background:rgba(255,255,255,0.9);
+            font-size:15px;
+            color:#333;
+        }
+
+        .input-group textarea{
+            resize:none;
+            height:100px;
+        }
+
+        .input-group input[type="file"]{
+            background:white;
+            padding:10px;
+        }
+
+        .btn{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:30px;
+            background:linear-gradient(45deg,#ff7b00,#ff9800);
+            color:white;
+            font-size:17px;
+            font-weight:600;
+            transition:0.3s;
+            margin-top:10px;
+        }
+
+        .btn:hover{
+            transform:translateY(-2px);
+            background:linear-gradient(45deg,#ff6600,#ff8800);
+            box-shadow:0 6px 15px rgba(255,140,0,0.4);
+        }
+
+        @media(max-width:500px){
+
+            .login-box{
+                width:90%;
+                padding:30px 20px;
+            }
+
+            .navbar{
+                left:20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div>
+        <a href="/" class="home-btn">
+            Home
+        </a>
+    </div>
+
+</nav>
+
+<form action="productadd" method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    <div class="login-box">
+
+        <h2>Product Add</h2>
+
+        <p class="sub-text">
+            Add new resort packages with attractive details.
+        </p>
+
+        <!-- Product Name -->
+
+        <div class="input-group">
+
+            <label>Product Name</label>
+
+            <div class="options">
+
+                <label>
+                    <input type="text" name="f1" placeholder="Enter Product Name">
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Price -->
+
+        <div class="input-group">
+
+            <label>Price</label>
+
+            <div class="options">
+
+                <label>
+                    <input type="text" name="p1" placeholder="Enter Price">
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Quantity -->
+
+        <div class="input-group">
+
+            <label>Quantity</label>
+
+            <div class="options">
+
+                <label>
+                    <input type="text" name="q1" placeholder="Enter Quantity">
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="input-group">
+
+            <label>Description</label>
+
+            <textarea name="d1" placeholder="Enter Description"></textarea>
+
+        </div>
+
+        <!-- Image -->
+
+        <div class="input-group">
+
+            <label>Photo</label>
+
+            <input type="file" name="img">
+
+        </div>
+
+         <div class="input-group">
+
+            <label>Total stock</label>
+
+            <input type="number" name="s1">
+
+        </div>
+
+        <div class="input-group">
+
+    <label>Category</label>
+
+    <div class="options">
+
+        <label>
+            <select name="c1">
+                <option value="">Select Category</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Vegetables">Vegetables</option>
+            </select>
+        </label>
+
+    </div>
+
+</div>
+
+        <!-- Button -->
+
+        <button type="submit" class="btn">
+
+            Add Product
+
+        </button>
+
+    </div>
+
+</form>
+
+
+</body>
+</html>

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register — SnowCap Cottage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --snow: #f4f7fb;
+            --ice: #dde8f4;
+            --frost: #a8c4dc;
+            --deep: #1a2a3a;
+            --pine: #2c4a3e;
+            --gold: #c9a96e;
+            --gold-light: #e8c98a;
+            --glass: rgba(255,255,255,0.12);
+            --glass-border: rgba(255,255,255,0.25);
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Jost', sans-serif;
+            font-weight: 300;
+            background: var(--deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            background-image: url('{% static 'images/sunrise.jpg' %}');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.80) saturate(0.8);
+            z-index: 0;
+            transform: scale(1.05);
+            animation: slowZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1.05); }
+            to   { transform: scale(1.12); }
+        }
+
+        /* Frost overlay */
+        .bg-layer::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(10, 25, 47, 0.55) 0%,
+                rgba(26, 42, 58, 0.3) 50%,
+                rgba(44, 74, 62, 0.4) 100%
+            );
+        }
+
+        /* Floating snowflakes */
+        .snowflakes {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .flake {
+            position: absolute;
+            top: -20px;
+            color: rgba(255,255,255,0.6);
+            font-size: 1em;
+            animation: fall linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Page wrapper */
+        .page-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Brand mark */
+        .brand {
+            text-align: center;
+            margin-bottom: 32px;
+            animation: fadeUp 0.9s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .brand-icon {
+            display: inline-block;
+            width: 52px;
+            height: 52px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            line-height: 52px;
+            font-size: 22px;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: #fff;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .brand-tagline {
+            font-size: 0.7rem;
+            letter-spacing: 0.35em;
+            color: var(--gold);
+            text-transform: uppercase;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* Card */
+        .card {
+            background: rgba(15, 28, 44, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 44px 40px 36px;
+            box-shadow:
+                0 32px 64px rgba(0,0,0,0.45),
+                0 0 0 1px rgba(255,255,255,0.05) inset,
+                0 1px 0 rgba(255,255,255,0.12) inset;
+            animation: fadeUp 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .card-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 300;
+            color: #fff;
+            letter-spacing: 0.04em;
+            margin-bottom: 6px;
+        }
+
+        .card-title em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .card-sub {
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            color: var(--frost);
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* Input groups */
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.68rem;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--frost);
+            margin-bottom: 7px;
+            font-weight: 400;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap .icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--frost);
+            font-size: 15px;
+            pointer-events: none;
+            transition: color 0.3s;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            padding: 13px 16px 13px 44px;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+            letter-spacing: 0.04em;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(168, 196, 220, 0.4);
+            font-size: 0.85rem;
+        }
+
+        .input-group input:focus {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.15);
+        }
+
+        .input-group input:focus + .focus-line {
+            width: 100%;
+        }
+
+        .input-group input:focus ~ .icon,
+        .input-wrap:focus-within .icon {
+            color: var(--gold);
+        }
+
+        /* Two column row */
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        /* Submit button */
+        .btn-submit {
+            width: 100%;
+            margin-top: 10px;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+            background-size: 200% 100%;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--deep);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-submit::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .btn-submit:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-submit:hover {
+            background-position: right center;
+            box-shadow: 0 8px 24px rgba(201, 169, 110, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 24px 0 20px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .divider span {
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(168, 196, 220, 0.5);
+        }
+
+        /* Footer text */
+        .footer-text {
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(168, 196, 220, 0.6);
+            letter-spacing: 0.04em;
+        }
+
+        .footer-text a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        .footer-text a:hover {
+            border-bottom-color: var(--gold);
+        }
+
+        /* Corner decorations */
+        .corner {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            border-color: var(--gold);
+            border-style: solid;
+            opacity: 0.6;
+        }
+
+        .corner-tl { top: 16px; left: 16px; border-width: 1px 0 0 1px; }
+        .corner-tr { top: 16px; right: 16px; border-width: 1px 1px 0 0; }
+        .corner-bl { bottom: 16px; left: 16px; border-width: 0 0 1px 1px; }
+        .corner-br { bottom: 16px; right: 16px; border-width: 0 1px 1px 0; }
+
+        /* Stagger animation for inputs */
+        .input-group:nth-child(1) { animation: fadeUp 0.7s 0.3s both; }
+        .input-group:nth-child(2) { animation: fadeUp 0.7s 0.38s both; }
+        .input-group:nth-child(3) { animation: fadeUp 0.7s 0.46s both; }
+        .input-group:nth-child(4) { animation: fadeUp 0.7s 0.54s both; }
+        .input-group:nth-child(5) { animation: fadeUp 0.7s 0.62s both; }
+        .btn-submit { animation: fadeUp 0.7s 0.7s both; }
+        .footer-text { animation: fadeUp 0.7s 0.78s both; }
+
+        @media (max-width: 520px) {
+            .card { padding: 36px 24px 28px; }
+            .row-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+{{msg}}
+    <!-- Background -->
+    <div class="bg-layer"></div>
+
+    <!-- Snowflakes -->
+    <div class="snowflakes" id="snowflakes"></div>
+
+    <!-- Main content -->
+    <div class="page-wrapper">
+
+        <!-- Brand -->
+        <div class="brand">
+            <span class="brand-name">SnowCap Cottage</span>
+        </div>
+
+        <!-- Form card -->
+        <div class="card" style="position:relative;">
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-tr"></div>
+            <div class="corner corner-bl"></div>
+            <div class="corner corner-br"></div>
+
+            <h2 class="card-title">Create <em>Account</em></h2>
+            <p class="card-sub">Begin your mountain experience</p>
+
+            <form action="user" method="post">
+                {% csrf_token %}
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <div class="input-wrap">
+                        <span class="icon">&#9786;</span>
+                        <input type="text" name="n1" placeholder="Your full name" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <div class="input-wrap">
+                        <span class="icon">&#9993;</span>
+                        <input type="email" name="e1"
+                            pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+                            placeholder="example@gmail.com" required>
+                    </div>
+                </div>
+
+                <div class="row-2">
+                    <div class="input-group">
+                        <label>Phone</label>
+                        <div class="input-wrap">
+                            <span class="icon">&#128222;</span>
+                            <input type="tel" name="p1"
+                                pattern="[0-9]{10}"
+                                placeholder="10-digit number" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Username</label>
+                        <div class="input-wrap">
+                            <span class="icon">&#9749;</span>
+                            <input type="text" name="u1"
+                                placeholder="Choose username" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <div class="input-wrap">
+                        <span class="icon">&#128274;</span>
+                        <input type="password" name="s1"
+                            pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[@#$%^&+=]).{8,}$"
+                            title="Must contain 8+ chars, A-Z, a-z, number & special char"
+                            placeholder="8+ chars, A-Z, number, symbol" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Create Account</button>
+
+                <div class="divider"><span>or</span></div>
+
+                <div class="footer-text">
+                    Already have an account? &nbsp;<a href="/login">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Generate snowflakes
+        const container = document.getElementById('snowflakes');
+        const chars = ['❄', '❅', '❆', '·', '•'];
+        for (let i = 0; i < 28; i++) {
+            const flake = document.createElement('div');
+            flake.className = 'flake';
+            flake.textContent = chars[Math.floor(Math.random() * chars.length)];
+            flake.style.cssText = `
+                left: ${Math.random() * 100}vw;
+                font-size: ${0.5 + Math.random() * 1.2}rem;
+                opacity: ${0.2 + Math.random() * 0.5};
+                animation-duration: ${6 + Math.random() * 12}s;
+                animation-delay: ${-Math.random() * 15}s;
+            `;
+            container.appendChild(flake);
+        }
+    </script>
+</body>
+</html>

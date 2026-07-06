@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Review Display</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+
+body {
+    font-family: Arial, sans-serif;
+
+    margin: 0;
+    padding: 0;
+
+    /* ⭐ ATTRACTIVE LUXURY HOTEL BACKGROUND */
+    background-image:
+    linear-gradient(rgba(0,0,0,0.45),rgba(0,0,0,0.45)),
+    url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1400&q=80');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+
+        .main-section{
+            background:rgba(255,255,255,0.10);
+            min-height:100vh;
+            padding-top:40px;
+            padding-bottom:40px;
+        }
+
+        /* TITLE */
+
+        .review-title{
+            text-align:center;
+            font-size:40px;
+            font-weight:bold;
+            color:#222;
+            margin-bottom:10px;
+        }
+
+        .review-subtitle{
+            text-align:center;
+            color:#666;
+            font-size:16px;
+            margin-bottom:30px;
+        }
+
+        /* REVIEW CARD */
+
+        .review-card{
+            background:white;
+            border-radius:14px;
+            padding:14px;
+            margin-bottom:18px;
+            box-shadow:0 3px 8px rgba(0,0,0,0.10);
+            transition:0.3s;
+            max-width:700px;
+            margin-left:auto;
+            margin-right:auto;
+        }
+
+        .review-card:hover{
+            transform:translateY(-3px);
+        }
+
+        .top-box{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+        }
+
+        .user-section{
+            display:flex;
+            align-items:center;
+        }
+
+        .user-photo{
+            width:55px;
+            height:55px;
+            border-radius:50%;
+            object-fit:cover;
+            margin-right:12px;
+            border:2px solid #ff9800;
+        }
+
+        .user-name{
+            font-size:18px;
+            font-weight:bold;
+            color:#222;
+            margin:0;
+        }
+
+        .review-date{
+            color:gray;
+            font-size:12px;
+        }
+
+        .verified{
+            color:green;
+            font-weight:bold;
+            font-size:12px;
+        }
+
+        .rating-badge{
+            background:#28a745;
+            color:white;
+            padding:5px 14px;
+            border-radius:20px;
+            font-size:15px;
+            font-weight:bold;
+        }
+
+        .review-heading{
+            margin-top:12px;
+            font-size:22px;
+            font-weight:bold;
+            color:#111;
+        }
+
+        .review-comment{
+            margin-top:10px;
+            font-size:15px;
+            line-height:1.6;
+            color:#444;
+        }
+
+        .review-image{
+            width:100%;
+            max-width:250px;
+            height:160px;
+            object-fit:cover;
+            border-radius:12px;
+            margin-top:15px;
+            border:1px solid #ddd;
+        }
+
+        .helpful-btn{
+            margin-top:15px;
+            border:none;
+            padding:8px 18px;
+            border-radius:25px;
+            background:#f1f3f6;
+            transition:0.3s;
+            font-weight:bold;
+            font-size:14px;
+        }
+
+        .helpful-btn:hover{
+            background:#ff9800;
+            color:white;
+        }
+
+        @media(max-width:768px){
+
+            .review-title{
+                font-size:32px;
+            }
+
+            .review-heading{
+                font-size:20px;
+            }
+
+            .review-comment{
+                font-size:14px;
+            }
+
+            .top-box{
+                flex-direction:column;
+                align-items:flex-start;
+            }
+
+            .rating-badge{
+                margin-top:10px;
+            }
+
+            .review-card{
+                margin-left:10px;
+                margin-right:10px;
+            }
+        }
+
+        /* GO BACK BUTTON */
+
+.navbar-brand {
+    background: orange;
+    padding: 8px 16px;
+    border-radius: 25px;
+
+    text-decoration: none;
+    color: white;
+
+    margin: 20px;
+    display: inline-block;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    box-shadow: 0 5px 15px rgba(255,140,0,0.4);
+    transition: 0.3s;
+}
+
+.navbar-brand:hover {
+    background: #ff9500;
+    color: white;
+    text-decoration: none;
+
+    transform: scale(1.05);
+}
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>
+    <a class="navbar-brand" href="/">
+        Go Back
+    </a>
+</h1>
+
+<div class="main-section">
+
+    <div class="container">
+
+        <!-- TITLE -->
+
+        <h1 class="review-title">
+            Top Reviews
+        </h1>
+
+        <p class="review-subtitle">
+            Trusted Customer Feedback & Ratings
+        </p>
+
+        <!-- REVIEW SECTION -->
+
+        {% for i in data %}
+
+        <div class="review-card">
+
+            <!-- TOP -->
+
+            <div class="top-box">
+
+                <div class="user-section">
+
+                    {% if i.photo %}
+                    <img src="{{ i.photo.url }}" class="user-photo">
+                    {% else %}
+<!--                    <img src="{% static 'images/user.png' %}"-->
+<!--                         class="user-photo">-->
+                    {% endif %}
+
+                    <div>
+
+                        <h4 class="user-name">
+                            {{ i.username }}
+                        </h4>
+
+                        <div class="review-date">
+                            {{ i.created_at }}
+                        </div>
+
+                        <div class="verified">
+                            ✔ Genuine Review
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="rating-badge">
+                    {{ i.rating }} ★
+                </div>
+
+            </div>
+
+            <!-- REVIEW TITLE -->
+
+            <div class="review-heading">
+
+                {% if i.rating == 5 %}
+                    Excellent
+                {% elif i.rating == 4 %}
+                    Very Good Experience
+                {% elif i.rating == 3 %}
+                    Good Experience
+                {% elif i.rating == 2 %}
+                    Average
+                {% else %}
+                    Not Satisfied
+                {% endif %}
+
+            </div>
+
+            <!-- REVIEW COMMENT -->
+
+            <div class="review-comment">
+                {{ i.comments }}
+            </div>
+
+            <!-- REVIEW IMAGE -->
+
+            {% if i.photo %}
+            <img src="{{ i.photo.url }}"
+                 class="review-image">
+            {% endif %}
+
+            <!-- BUTTON -->
+
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

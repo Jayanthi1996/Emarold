@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <link rel="stylesheet" href="{% static 'css/login.css'  %}">
+
+</head>
+
+<body style="background-image:url('{% static 'images/sunrise.jpg' %}');
+background-size:cover;">
+
+  <div class="snowflakes" id="snowflakes"></div>
+
+  <style>
+      /* Animated background */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            background-image: url('{% static 'images/waterfall.jpg' %}');
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.30) saturate(0.9);
+            z-index: 0;
+            transform: scale(1.05);
+            animation: slowZoom 20s ease-in-out infinite alternate;
+        }
+
+  </style>
+
+
+<form action="login" method="post">
+    {% csrf_token %}
+
+    <div class="login-box">
+        <h2>Login</h2>
+
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" name="u1" placeholder="Enter username" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="s1" pattern="^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[@#$%^&+=]).{8,}$"
+                title="Must contain 8+ chars, A-Z, a-z, number & special char" placeholder="Enter password" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+        <div class="footer-text">
+            New user?   <a href="/user">Register</a><br><br>
+            <a href="forgot" class="w3ls-right">forgot password?</a>
+        </div>
+    </div>
+    </form>
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+</script>
+    {% endif %}
+
+<script>
+const container = document.getElementById('snowflakes');
+const chars = ['❄', '❅', '❆', '·', '•'];
+
+for (let i = 0; i < 28; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'flake';
+    flake.textContent = chars[Math.floor(Math.random() * chars.length)];
+
+    flake.style.cssText = `
+        left: ${Math.random() * 100}vw;
+        font-size: ${0.5 + Math.random() * 1.2}rem;
+        opacity: ${0.2 + Math.random() * 0.5};
+        animation-duration: ${6 + Math.random() * 12}s;
+        animation-delay: ${-Math.random() * 15}s;
+    `;
+
+    container.appendChild(flake);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>welcome admin page</h1>
+<a href="logout">logout</a><br><br>
+<a href="packadd">Package_add</a><br><br>
+<a href="packdisplay">Pack Display</a>
+
+{% if msg %}
+<script>
+    alert("{{ msg }}");
+</script>
+    {% endif %}
+</body>
+</html>

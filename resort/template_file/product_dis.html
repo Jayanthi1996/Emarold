@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Package View</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-image:url('{% static 'images/img_5.jpg' %}');
+        background-size:cover;
+        background-position:center;
+        min-height:100vh;
+        position:relative;
+        margin:0;
+        padding:0;
+    }
+
+    body::before{
+        content:'';
+        position:absolute;
+        top:0;
+        left:0;
+        width:100%;
+        height:100%;
+        background:rgba(0,0,0,0.45);
+        z-index:0;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar{
+
+        width:100%;
+
+        position:fixed;
+
+        top:0;
+        left:0;
+
+        padding:18px 40px;
+
+        background:rgba(255,255,255,0.08);
+
+        backdrop-filter:blur(12px);
+
+        border-bottom:1px solid rgba(255,255,255,0.1);
+
+        display:flex;
+
+        justify-content:flex-start;
+
+        align-items:center;
+
+        z-index:1000;
+    }
+
+    .home-btn{
+
+        padding:10px 22px;
+
+        border-radius:30px;
+
+        background:linear-gradient(45deg,#ff9800,#ff5722);
+
+        color:white;
+
+        text-decoration:none;
+
+        font-weight:600;
+
+        transition:0.3s;
+    }
+
+    .home-btn:hover{
+
+        color:white;
+
+        text-decoration:none;
+
+        transform:translateY(-2px);
+
+        box-shadow:0 5px 15px rgba(255,140,0,0.4);
+    }
+
+    /* ================= CONTAINER ================= */
+
+    .container-box {
+
+        width: 85%;
+
+        margin: 140px auto 40px;
+
+        padding: 30px;
+
+        position:relative;
+
+        z-index:1;
+
+        background: rgba(255, 255, 255, 0.12);
+
+        backdrop-filter: blur(12px);
+
+        -webkit-backdrop-filter: blur(12px);
+
+        border-radius: 20px;
+
+        box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    h2 {
+
+        text-align: center;
+
+        margin-bottom: 25px;
+
+        font-weight: bold;
+
+        color: #ffffff;
+
+        position:relative;
+
+        z-index:3;
+
+        text-shadow: 0 2px 5px rgba(0,0,0,0.6);
+    }
+
+    /* ================= TABLE ================= */
+
+    table {
+
+        width: 100%;
+
+        border-radius: 12px;
+
+        overflow: hidden;
+
+        background: rgba(255,255,255,0.12);
+
+        backdrop-filter: blur(8px);
+
+        position:relative;
+
+        z-index:2;
+    }
+
+    th {
+
+        background: rgba(255, 152, 0, 0.95);
+
+        color: white !important;
+
+        text-align: center;
+
+        border:none !important;
+
+        font-weight:bold;
+    }
+
+    td {
+
+        text-align: center;
+
+        color: #ffffff !important;
+
+        font-weight: 500;
+
+        vertical-align: middle !important;
+
+        border-top:1px solid rgba(255,255,255,0.1) !important;
+    }
+
+    tbody tr:hover {
+
+        background: rgba(255,255,255,0.1);
+
+        transition: 0.3s;
+    }
+
+    img{
+
+        border-radius:10px;
+
+        object-fit:cover;
+
+        box-shadow:0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    /* ================= BUTTONS ================= */
+
+    .action-btn{
+
+        display:inline-block;
+
+        padding:8px 18px;
+
+        border-radius:25px;
+
+        text-decoration:none;
+
+        color:white !important;
+
+        font-weight:600;
+
+        transition:0.3s;
+    }
+
+    .delete-btn{
+
+        background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    }
+
+    .delete-btn:hover{
+
+        color:white;
+
+        text-decoration:none;
+
+        transform:translateY(-2px);
+
+        box-shadow:0 5px 15px rgba(255,75,43,0.4);
+    }
+
+    .update-btn{
+
+        background:linear-gradient(45deg,#ff9800,#ff5722);
+    }
+
+    .update-btn:hover{
+
+        color:white;
+
+        text-decoration:none;
+
+        transform:translateY(-2px);
+
+        box-shadow:0 5px 15px rgba(255,140,0,0.4);
+    }
+
+    @media(max-width:768px){
+
+        .container-box{
+
+            width:95%;
+
+            padding:20px;
+
+            overflow-x:auto;
+        }
+
+        table{
+
+            min-width:800px;
+        }
+
+        .navbar{
+
+            padding:15px 20px;
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div>
+        <a href="/" class="home-btn">
+            Home
+        </a>
+    </div>
+
+</nav>
+
+<!-- ================= CONTENT ================= -->
+
+<div class="container-box">
+
+    <h2>View Product</h2>
+
+    <table class="table table-striped">
+
+        <tr>
+            <th>Photo</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th>Name</th>
+            <th>stock/1000gm=1kg</th>
+            <th>Category</th>
+            <th>Delete</th>
+            <th>Update</th>
+        </tr>
+
+        {% for i in data %}
+        <tr>
+
+            <td>
+                <img src="{{ i.photo.url }}" height="100" width="150">
+            </td>
+
+            <td>{{i.quantity}}gm</td>
+
+            <td>{{i.price}}</td>
+
+            <td>{{i.description}}</td>
+
+            <td>{{i.name}}</td>
+            <td>{{i.stock}}</td>
+            <td>{{ i.category }}</td>
+
+            <td>
+                <a href="productdelete/{{i.id}}" class="action-btn delete-btn" onclick="return confirm('Are you sure delete?')">
+                    Delete
+                </a>
+            </td>
+
+            <td>
+                <a href="productupdate/{{i.id}}" class="action-btn update-btn">
+                    Update
+                </a>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

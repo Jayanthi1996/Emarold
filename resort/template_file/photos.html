@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <title>Bootstrap Example</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+<style>
+       /* ================= NAVBAR ================= */
+
+.navbar{
+
+    width:100%;
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    padding:18px 40px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.navbar{
+    justify-content:flex-start;
+}
+
+.navbar-brand{
+
+    color:white !important;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    text-decoration:none;
+}
+
+.home-btn{
+
+    padding:10px 22px;
+
+    border-radius:30px;
+
+    background:linear-gradient(45deg,#ff9800,#ff5722);
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.home-btn:hover{
+
+    color:white;
+
+    text-decoration:none;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 5px 15px rgba(255,140,0,0.4);
+}
+
+    </style>
+
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg">
+
+
+    <div>
+        <a href="plan1" class="home-btn">
+            Home
+        </a>
+    </div>
+
+</nav>
+
+<div class="container">
+  <h2>Photos</h2>
+  <div id="myCarousel" class="carousel slide" data-ride="carousel">
+    <!-- Indicators -->
+    <ol class="carousel-indicators">
+      <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+      <li data-target="#myCarousel" data-slide-to="1"></li>
+      <li data-target="#myCarousel" data-slide-to="2"></li>
+    </ol>
+
+    <!-- Wrapper for slides -->
+    <div class="carousel-inner">
+      <div class="item active">
+        <img src="{% static 'images/image1.jpg' %}" alt="Los Angeles" style="width:100%;">
+      </div>
+
+      <div class="item">
+        <img src="{% static 'images/im2.jpg' %}" alt="Chicago" style="width:100%;">
+      </div>
+
+      <div class="item">
+        <img src="{% static 'images/dam.jpg' %}" alt="New york" style="width:100%;">
+      </div>
+
+
+     <div class="item">
+        <img src="{% static 'images/dam1.jpg' %}" alt="New york" style="width:100%;">
+      </div>
+
+   <div class="item">
+        <img src="{% static 'images/dam2.jpg' %}" alt="New york" style="width:100%;">
+      </div>
+
+
+ <div class="item">
+        <img src="{% static 'images/dam3.jpg' %}" alt="New york" style="width:100%;">
+      </div>
+
+ <div class="item">
+        <img src="{% static 'images/dam4.jpg' %}" alt="New york" style="width:100%;">
+      </div>
+
+ <div class="item">
+        <img src="{% static 'images/dam5.jpg' %}" alt="New york" style="width:100%;">
+      </div>
+
+        <div class="item">
+        <img src="{% static 'images/dam6.jpg' %}" alt="New york" style="width:100%;">
+      </div>
+    </div>
+
+    <!-- Left and right controls -->
+    <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+      <span class="glyphicon glyphicon-chevron-left"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="right carousel-control" href="#myCarousel" data-slide="next">
+      <span class="glyphicon glyphicon-chevron-right"></span>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

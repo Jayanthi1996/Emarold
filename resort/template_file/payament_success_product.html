@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Payment Success</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ✅ ADDED STYLE ONLY -->
+    <style>
+        .ok-btn{
+            background: linear-gradient(135deg, #28a745, #20c997);
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 25px;
+            padding: 10px 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: 0.3s ease;
+            color: white;
+        }
+
+        .ok-btn:hover{
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .modal-content{
+            border-radius: 15px;
+            border: none;
+            animation: pop 0.3s ease-in-out;
+        }
+
+        @keyframes pop {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- ✅ SUCCESS MODAL -->
+<div class="modal fade show"
+     id="successModal"
+     tabindex="-1"
+     style="display:block; background: rgba(0,0,0,0.5);">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content text-center p-4">
+
+            <h3 class="text-success">
+                ✔ Final Payment Successful
+            </h3>
+
+            <p>
+                Your final payment has been completed successfully.
+            </p>
+
+            <!-- ✅ OK BUTTON ADDED -->
+            <button class="ok-btn mt-3" onclick="goHome()">
+                ✔ OK
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ✅ SCRIPT -->
+<script>
+    function goHome() {
+        window.location.href = "/";
+    }
+</script>
+
+</body>
+</html>

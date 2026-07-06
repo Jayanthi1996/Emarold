@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zxx">
+{% load static %}
+<head>
+    <title>Poly Clinic Medical Category Bootstrap Responsive website Template | Contact :: w3layouts</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="keywords" content="Poly Clinic Responsive web template, Bootstrap Web Templates, Flat Web Templates, Android Compatible web template,
+	SmartPhone Compatible web template, free WebDesigns for Nokia, Samsung, LG, Sony Ericsson, Motorola web design" />
+    <script>
+        addEventListener("load", function () {
+            setTimeout(hideURLbar, 0);
+        }, false);
+
+        function hideURLbar() {
+            window.scrollTo(0, 1);
+        }
+    </script>
+    <!-- Custom Theme files -->
+     <link href="{% static 'index/css/bootstrap.css' %}" type="text/css" rel="stylesheet" media="all">
+    <link href="{% static 'index/css/style2lab.css' %}" type="text/css" rel="stylesheet" media="all">
+
+    <link rel="stylesheet" href="{% static 'chpassword/css/style1.css' %}" type="text/css" media="all" />
+
+
+    <!-- font-awesome icons -->
+    <link href="css/fontawesome-all.min.css" rel="stylesheet">
+    <!-- //Custom Theme files -->
+    <!-- online-fonts -->
+    <link href="//fonts.googleapis.com/css?family=Lato:100,100i,300,300i,400,400i,700,700i,900,900i" rel="stylesheet">
+</head>
+
+<body>
+<style>
+/* Full page background */
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #5f72bd, #9b23ea);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Lato', sans-serif;
+}
+
+/* Back button */
+form input[value="Back"] {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+form input[value="Back"]:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.1);
+}
+
+/* Center container */
+.container-agille {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Glass card */
+.formBox {
+    width: 360px;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    color: #fff;
+
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Heading */
+.formBox h1 {
+    margin-bottom: 25px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* Inputs */
+.input-field {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 14px;
+}
+
+/* Placeholder */
+.input-field::placeholder {
+    color: #ddd;
+}
+
+/* Input focus glow */
+.input-field:focus {
+    background: rgba(255,255,255,0.3);
+    box-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* Button */
+.submit-w3 {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 10px;
+    border: none;
+
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+/* Button hover */
+.submit-w3:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+/* Card hover effect */
+.formBox:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(255,255,255,0.3);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+</style>
+<br>
+<form action="/"  method="post">
+    {% csrf_token %}
+    <input type="submit" value="Back">
+</form>
+
+	<div class="container-agille">
+		<div class="formBox level-login">
+                <h1>
+		Reset Password
+	</h1>
+			<div class="box loginBox">
+
+				<form class="form" action="" method="post">
+					 {% csrf_token %}
+					<div class="f_row-2">
+						<input type="text" name="newpassword" class="input-field" placeholder="New Password"  required>
+					</div>
+					<div class="f_row-2 last">
+						<input type="text" name="cpassword" placeholder="confirm Password"  class="input-field" required>
+					</div>
+					<input class="submit-w3" type="submit" class="btn btn-defeault btn-send"  value="Set New Password">
+				</form>
+			</div>
+<!--      <h2>CHANGE PASSWORD</h2>-->
+<!--	<div class="w3layoutscontaineragileits">-->
+<!--		<form action="chpass" method="post">-->
+<!--			 {% csrf_token %}-->
+<!--			<input type="text" Name="n" placeholder="USERNAME" required="">-->
+<!--			<input type="password" Name="n1" placeholder="OLD PASSWORD" required="">-->
+<!--			<input type="password" Name="n2" placeholder=" NEW PASSWORD" required="">-->
+
+
+<!--			<div class="aitssendbuttonw3ls">-->
+<!--              <div class='submit w3-agile'>-->
+
+<!--					<button onclick="change()" class="btn-btn-light" >submit</button>-->
+<!--				<script>-->
+<!--				   function change() {-->
+<!--				   alert("sucess");-->
+<!--				   }-->
+<!--                </script>-->
+
+
+<!--				  </div>-->
+
+<!--				<div class="clear"></div>-->
+<!--			</div>-->
+<!--		</form>-->
+<!--	</div>-->
+
+<script>
+						 function myFunction() {
+								  alert("success").then(response => {
+									window.location.href = 'laboratary.html';
+								  })
+								}
+</script>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body style="background-image:url('{% static 'images/img4.jpg' %}');
+background-size:cover;">
+<style>
+body {
+    font-family: Arial, sans-serif;
+
+    /* 🌄 Background (use ONE only) */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Glass effect container */
+.right-agileinfo {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-radius: 20px;
+    padding: 35px;
+    width: 350px;
+
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+
+    color: #fff;
+    transition: 0.3s;
+}
+
+/* Hover glow */
+.right-agileinfo:hover {
+    box-shadow: 0 0 25px rgba(255,255,255,0.4);
+    transform: scale(1.02);
+}
+
+/* Labels */
+.gaps p {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+
+    outline: none;
+    transition: 0.3s;
+    margin-bottom: 10px;
+}
+
+/* Placeholder */
+input::placeholder {
+    color: #eee;
+}
+
+/* Focus effect */
+input:focus {
+    background: rgba(255,255,255,0.3);
+    box-shadow: 0 0 8px rgba(255,255,255,0.5);
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+
+    background: rgba(255, 140, 0, 0.8);
+    color: #fff;
+
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+/* Hover effect */
+button:hover {
+    background: rgba(255, 165, 0, 1);
+    transform: scale(1.03);
+    box-shadow: 0 0 15px rgba(255,165,0,0.6);
+}
+
+</style>
+
+<form action="booking" method="post">
+    {% csrf_token %}
+<div class="right-agileinfo same">
+
+	          <div class="gaps">
+				<p>Customer Name</p>
+					<input type="text" name="n1" placeholder="Enter your name" required="" />
+			  </div>
+
+				  <div class="gaps">
+				<p>Booking date</p>
+					<input type="date" name="d1" placeholder="Enter date" required="" />
+				  </div>
+
+					   <div class="gaps">
+				<p>phone</p>
+					<input type="number" name="p1" placeholder="Enter your number" required="" />
+					   </div>
+
+				<div class="gaps">
+				<p>Email</p>
+						<input type="email" name="e1" pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$"  placeholder="" required="" />
+				</div>
+
+	           <div class="gaps">
+				<p>package name</p>
+					<input type="text" name="k1" placeholder="Enter package name" />
+			   </div>
+
+				    <div class="gaps">
+				<p>check in</p>
+					<input type="date" name="c1" placeholder="check in date" required="" />
+					</div>
+
+			<div class="gaps">
+				<p>check out</p>
+				<input type="date"  name="o1"  placeholder="check out date" required="">
+			</div>
+
+
+			<div class="gaps">
+				<p>persons</p>
+				<input type="number"  name="s1"  placeholder="number of persons include child" required="">
+			</div>
+	<button type="submit">Book Now</button>
+	   </div>
+	</form>
+</body>
+</html>

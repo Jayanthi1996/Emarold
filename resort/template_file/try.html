@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="zxx">
+{% load static %}
+<head>
+    <title>Poly Clinic Medical Category Bootstrap Responsive website Template | Contact :: w3layouts</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8" />
+    <meta name="keywords" content="Poly Clinic Responsive web template, Bootstrap Web Templates, Flat Web Templates, Android Compatible web template,
+	SmartPhone Compatible web template, free WebDesigns for Nokia, Samsung, LG, Sony Ericsson, Motorola web design" />
+    <script>
+        addEventListener("load", function () {
+            setTimeout(hideURLbar, 0);
+        }, false);
+
+        function hideURLbar() {
+            window.scrollTo(0, 1);
+        }
+    </script>
+    <!-- Custom Theme files -->
+    <link href="{% static 'index/css/bootstrap.css' %}" type="text/css" rel="stylesheet" media="all">
+    <link href="{% static 'index/css/style4admin.css' %}" type="text/css" rel="stylesheet" media="all">
+    <!-- font-awesome icons -->
+    <link href="css/fontawesome-all.min.css" rel="stylesheet">
+    <!-- //Custom Theme files -->
+    <!-- online-fonts -->
+    <link href="//fonts.googleapis.com/css?family=Lato:100,100i,300,300i,400,400i,700,700i,900,900i" rel="stylesheet">
+</head>
+
+<body>
+
+<style>
+body {
+    background: linear-gradient(135deg, #e0f7fa, #e3f2fd);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* Container */
+.container {
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+/* Heading */
+h2 {
+    text-align: center;
+    font-weight: 600;
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+/* Table */
+.table {
+    margin-top: 20px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+}
+
+/* Header */
+.table thead {
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    color: white;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* Header cells */
+.table th {
+    padding: 14px;
+    text-align: center;
+}
+
+/* Body cells */
+.table td {
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+}
+
+/* Row hover */
+.table tbody tr {
+    transition: all 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background: #e3f2fd;
+    transform: scale(1.01);
+}
+
+/* Zebra rows */
+.table tbody tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+/* STATUS BADGE */
+td:nth-child(10) {
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+/* Accept Button */
+.table a[href*="bookupdate"] {
+    background: linear-gradient(45deg, #28a745, #5cd65c);
+    color: white;
+    padding: 7px 14px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 13px;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(40,167,69,0.4);
+    transition: 0.3s;
+}
+
+/* Reject Button */
+.table a[href*="bookdelete"] {
+    background: linear-gradient(45deg, #dc3545, #ff6b6b);
+    color: white;
+    padding: 7px 14px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 13px;
+    display: inline-block;
+    box-shadow: 0 4px 10px rgba(220,53,69,0.4);
+    transition: 0.3s;
+}
+
+/* Button hover */
+.table a:hover {
+    transform: translateY(-2px) scale(1.05);
+    opacity: 0.9;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    background: #ffffff;
+    border-radius: 10px;
+    margin: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+</style>
+    <!-- banner -->
+    <div class="inner-banner" id="home">
+        <!-- header -->
+        <header>
+            <nav class="navbar navbar-expand-lg navbar-light bg-gradient-secondary pt-3">
+
+                <h1>
+                    <a class="navbar-brand text-white" href="/">
+                        Admin
+                        <span></span>
+                    </a>
+                </h1>
+                <button class="navbar-toggler ml-md-auto" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ml-lg-auto text-center">
+                                               <li class="nav-item  mr-3 ">
+                            <a class="nav-link text-white " href="/">Home
+                                <span class="sr-only">(current)</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </nav>
+        </header>
+        <!-- //header -->
+        <!-- //container -->
+    </div>
+    <!-- breadcrumbs -->
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="index.html">Admin</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Request</li>
+        </ol>
+    </nav>
+
+                    <div class="container" style="height:auto;width:1300px;background-color:#F0FFFF;opacity:0.8">
+                      <br><br>
+                        <a href="bookdisplay"></a>
+                        <h2>Booking Details</h2>
+                    <table class="table table-bordered table-sm">
+    <thead>
+    <tr>
+         <th><b></b>Id</b></th>
+        <th><b></b>Customer_name</b></th>
+        <th><b>Booking_date</b></th>
+        <th><b>Phone</b></th>
+        <th><b>Email</b></th>
+        <th><b>Package</b></th>
+        <th><b>Check_In</b></th>
+        <th><b>Check_Out</b></th>
+        <th><b>Persons</b></th>
+        <th><b>Action</b></th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for i in data %}
+      <tr>
+            <td>{{i.id}}</td>
+            <td>{{i.customer_name}}</td>
+            <td>{{i.booking_date}}</td>
+            <td>{{i.phone}}</td>
+            <td>{{i.email}}</td>
+            <td>{{i.package}}</td>
+            <td>{{i.checkin}}</td>
+            <td>{{i.checkout}}</td>
+            <td>{{i.persons}}</td>
+          <td>{{i.action}}</td>
+          {% if i.action == 'pending' %}
+            <td><a href="bookupdate/{{i.id}}">✔ Accept</a></td>
+            <td><a href="bookdelete/{{i.id}}">✖ Reject</a></td>
+           {% else %}
+           <td><a href="bookdelete/{{i.id}}">✖ Reject</a></td>
+
+
+          {% endif %}
+           </tr>
+      {% endfor %}
+     </tbody>
+
+</table>
+                        <br>
+                    </div>
+                      <script>
+
+    const imageElements = document.querySelectorAll('.view-image');
+
+
+    imageElements.forEach(image => {
+        image.addEventListener('click', function() {
+            // Open a new tab/window with the image
+            window.open(this.src, '_blank');
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Users</title>
+
+    <!-- Bootstrap -->
+    <link href="{% static 'index/css/bootstrap.css' %}" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+
+    background-image:
+    linear-gradient(rgba(8,15,40,0.82),rgba(8,15,40,0.82)),
+    url('{% static "images/img_5.jpg" %}');
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+    padding:40px;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+
+    width:100%;
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    padding:18px 40px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    display:flex;
+
+    justify-content:flex-start;
+
+    align-items:center;
+}
+
+/* ORANGE HOME BUTTON */
+
+.home-btn{
+    text-decoration:none;
+    color:white;
+
+    padding:10px 24px;
+
+    background:linear-gradient(45deg,#ff7b00,#ff9500);
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    transition:0.3s ease;
+
+    box-shadow:0 5px 15px rgba(255,140,0,0.35);
+}
+
+.home-btn:hover{
+
+    background:linear-gradient(45deg,#ff9500,#ffb347);
+
+    color:white;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 22px rgba(255,149,0,0.45);
+}
+
+/* ================= HEADING ================= */
+
+h2{
+    color:white;
+    text-align:center;
+
+    font-size:38px;
+    margin-bottom:30px;
+
+    font-weight:700;
+    letter-spacing:1px;
+
+    margin-top:80px;
+}
+
+/* ================= TABLE ================= */
+
+table{
+    width:90%;
+    margin:auto;
+
+    border-collapse:separate;
+    border-spacing:0;
+
+    background:white;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 10px 35px rgba(0,0,0,0.35);
+
+    border:1px solid rgba(255,255,255,0.12);
+}
+
+th{
+    background:linear-gradient(45deg,#111827,#1f2937);
+
+    color:white;
+
+    padding:18px;
+
+    font-size:15px;
+
+    letter-spacing:1px;
+
+    font-weight:700;
+}
+
+td{
+    padding:16px;
+
+    text-align:center;
+
+    color:#444;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    border-bottom:1px solid #eef1f4;
+
+    background:white;
+}
+
+tr{
+    transition:0.3s ease;
+}
+
+tr:hover{
+    background:#f7fbff;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    table{
+        width:100%;
+    }
+
+    th,td{
+        padding:10px;
+        font-size:12px;
+    }
+
+    h2{
+        font-size:28px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <a href="/" class="home-btn">
+        Home
+    </a>
+
+</nav>
+
+<!-- ================= HEADING ================= -->
+
+<h2>User Details</h2>
+
+<!-- ================= TABLE ================= -->
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+    </tr>
+
+    {% for i in data %}
+
+    <tr>
+        <td>{{i.id}}</td>
+        <td>{{i.name}}</td>
+        <td>{{i.email}}</td>
+        <td>{{i.phone}}</td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

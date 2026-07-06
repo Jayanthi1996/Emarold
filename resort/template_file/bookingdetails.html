@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Details</title>
+
+    <!-- Bootstrap -->
+    <link href="{% static 'index/css/bootstrap.css' %}" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+
+            background:
+            linear-gradient(rgba(8,15,40,0.82), rgba(8,15,40,0.82)),
+            url('{% static "index/images/img_5.jpg" %}');
+
+            background-size:cover;
+            background-position:center;
+            background-attachment:fixed;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar{
+            background:rgba(255,255,255,0.08);
+            backdrop-filter:blur(12px);
+
+            padding:18px 45px;
+
+            border-bottom:1px solid rgba(255,255,255,0.1);
+
+            box-shadow:0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .navbar-brand{
+            color:#fff !important;
+
+            font-size:24px;
+            font-weight:700;
+
+            letter-spacing:1px;
+        }
+
+        .navbar-brand i{
+            color:#00d4ff;
+            margin-right:8px;
+        }
+
+        /* ================= MAIN CONTAINER ================= */
+
+        .main-container{
+
+            width:95%;
+            max-width:1500px;
+
+            margin:50px auto;
+
+            background:rgba(255,255,255,0.10);
+
+            backdrop-filter:blur(14px);
+
+            border-radius:30px;
+
+            padding:35px;
+
+            border:1px solid rgba(255,255,255,0.15);
+
+            box-shadow:
+            0 8px 35px rgba(0,0,0,0.35);
+        }
+
+        /* ================= HEADER ================= */
+
+        .top-header{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+
+            margin-bottom:30px;
+        }
+
+        .page-title{
+            color:#fff;
+
+            font-size:38px;
+            font-weight:700;
+
+            margin-bottom:8px;
+        }
+
+        .sub-text{
+            color:#dcdcdc;
+            font-size:15px;
+        }
+
+        .booking-count{
+            background:linear-gradient(45deg,#00b4db,#0083b0);
+
+            padding:14px 24px;
+
+            border-radius:18px;
+
+            color:white;
+
+            text-align:center;
+
+            min-width:150px;
+
+            box-shadow:0 5px 15px rgba(0,131,176,0.35);
+        }
+
+        .booking-count h4{
+            margin:0;
+            font-size:28px;
+            font-weight:700;
+        }
+
+        .booking-count span{
+            font-size:13px;
+            letter-spacing:1px;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-wrapper{
+            overflow-x:auto;
+            border-radius:22px;
+        }
+
+        .table{
+            margin-bottom:0;
+
+            background:#fff;
+
+            border-radius:20px;
+
+            overflow:hidden;
+        }
+
+        .table thead{
+            background:linear-gradient(45deg,#111827,#1f2937);
+        }
+
+        .table th{
+            color:#fff;
+
+            border:none;
+
+            padding:18px 15px;
+
+            text-align:center;
+
+            font-size:14px;
+            font-weight:600;
+
+            white-space:nowrap;
+        }
+
+        .table td{
+            padding:18px 12px;
+
+            text-align:center;
+
+            vertical-align:middle;
+
+            border-color:#eef1f4;
+
+            font-size:14px;
+
+            font-weight:bold;
+
+            color:#444;
+
+            white-space:nowrap;
+        }
+
+        .table tbody tr{
+            transition:0.3s ease;
+        }
+
+        .table tbody tr:hover{
+            background:#f7fbff;
+
+            transform:scale(1.003);
+        }
+
+        /* ================= STATUS ================= */
+
+        .status{
+            padding:8px 18px;
+
+            border-radius:30px;
+
+            font-size:12px;
+
+            font-weight:600;
+
+            text-transform:capitalize;
+
+            display:inline-block;
+        }
+
+        .accepted{
+            background:#d9fbe8;
+            color:#00a86b;
+        }
+
+        .pending{
+            background:#fff4d6;
+            color:#ff9800;
+        }
+
+        /* ================= BUTTON ================= */
+
+        .btn-pay{
+            background:linear-gradient(45deg,#00b86b,#00d084);
+
+            color:white;
+
+            padding:10px 22px;
+
+            border-radius:40px;
+
+            text-decoration:none;
+
+            font-size:13px;
+
+            font-weight:600;
+
+            display:inline-flex;
+
+            align-items:center;
+            gap:8px;
+
+            transition:0.3s ease;
+
+            box-shadow:
+            0 5px 15px rgba(0,184,107,0.3);
+        }
+
+        .btn-pay:hover{
+            color:white;
+
+            text-decoration:none;
+
+            transform:translateY(-2px);
+
+            box-shadow:
+            0 8px 20px rgba(0,184,107,0.45);
+        }
+
+        /* ================= MOBILE ================= */
+
+        @media(max-width:768px){
+
+            .main-container{
+                width:98%;
+                padding:20px;
+            }
+
+            .top-header{
+                gap:20px;
+            }
+
+            .page-title{
+                font-size:28px;
+            }
+
+            .table th,
+            .table td{
+                font-size:13px;
+                padding:12px 10px;
+            }
+
+            .btn-pay{
+                padding:8px 15px;
+                font-size:11px;
+            }
+
+            .booking-count{
+                width:100%;
+            }
+        }
+        .accepted{
+    background:#d9fbe8;
+    color:#00a86b;
+}
+
+.pending{
+    background:#fff4d6;
+    color:#ff9800;
+}
+
+        /* ================= NAVBAR ================= */
+
+.navbar{
+
+    width:100%;
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    padding:18px 40px;
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(12px);
+
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+}
+
+.navbar-brand{
+
+    color:white !important;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    text-decoration:none;
+}
+
+.home-btn{
+
+    padding:10px 22px;
+
+    border-radius:30px;
+
+    background:linear-gradient(45deg,#ff9800,#ff5722);
+
+    color:white;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.home-btn:hover{
+
+    color:white;
+
+    text-decoration:none;
+
+    transform:translateY(-2px);
+
+    box-shadow:0 5px 15px rgba(255,140,0,0.4);
+}
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg">
+
+
+    <div class="ml-auto">
+        <a href="/" class="home-btn">
+            Home
+        </a>
+    </div>
+
+</nav>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<div class="main-container">
+
+    <!-- HEADER -->
+
+    <div class="top-header">
+
+        <div>
+            <h2 class="page-title">
+                Booking Details
+            </h2>
+
+            <p class="sub-text">
+                Manage and track all customer bookings easily.
+            </p>
+        </div>
+
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-wrapper">
+
+        <table class="table table-hover align-middle">
+
+            <thead>
+                <tr>
+
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Phone</th>
+                    <th>Email</th>
+                    <th>Package</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Persons</th>
+                    <th>Amount</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th></th>
+
+                </tr>
+            </thead>
+
+            <tbody>
+
+         {% for i in data %}
+      <tr>
+            <td>{{i.id}}</td>
+            <td>{{i.customer_name}}</td>
+            <td>{{i.booking_date}}</td>
+            <td>{{i.phone}}</td>
+            <td>{{i.email}}</td>
+            <td>{{i.package}}</td>
+            <td>{{i.checkin}}</td>
+            <td>{{i.checkout}}</td>
+            <td>{{i.persons}}</td>
+            <td>{{i.amount}}</td>
+            <td>{{i.days}}</td>
+            <td style="color:green;">{{i.action}}</td>
+          {% if i.action == 'accepted' %}
+
+          <td>
+            <a href="payment/{{i.id}}" class="btn-pay">
+                <i class="bi bi-credit-card-fill"></i>
+                Pay Now
+            </a>
+            </td>
+          {% else %}
+          {% endif %}
+           </tr>
+      {% endfor %}
+     </tbody>
+
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
